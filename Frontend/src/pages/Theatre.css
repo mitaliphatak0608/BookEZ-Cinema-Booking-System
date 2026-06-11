@@ -1,0 +1,118 @@
+/* Full Screen Container */
+.theatre-container {
+  padding: 40px 5vw;
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+  color: white; /* Default text to white */
+  box-sizing: border-box;
+}
+
+.theatre-container h2 {
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+}
+
+/* Back Button */
+.back-to-home-btn {
+  background: transparent;
+  color: #888;
+  border: 1px solid #333;
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.back-to-home-btn:hover {
+  color: white;
+  border-color: #dc3545;
+}
+
+/* Date Selector Buttons */
+.date-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.day-name { font-size: 11px; font-weight: bold; }
+.day-num { font-size: 22px; font-weight: 900; margin: 2px 0; }
+.month-name { font-size: 11px; opacity: 0.8; }
+
+/* Theatre Card - Glassmorphism */
+.theatre-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 18px;
+  margin: 0 auto 25px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 1000px;
+  transition: 0.3s ease;
+}
+
+.theatre-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #dc3545;
+}
+
+/* FIX: Theatre Name Visibility */
+.theatre-title {
+  color: #ffffff !important; /* Force white text */
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 5px !important;
+}
+
+.theatre-sub {
+  color: #777 !important;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Show Times Layout */
+.show-times {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.time-btn {
+  border: 1px solid #dc3545;
+  background: rgba(220, 53, 69, 0.05);
+  color: #dc3545 !important;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.time-btn:hover {
+  background: #dc3545;
+  color: white !important;
+  box-shadow: 0 0 15px rgba(220, 53, 69, 0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .theatre-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .show-times {
+    justify-content: center;
+  }
+}

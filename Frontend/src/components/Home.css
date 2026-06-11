@@ -1,0 +1,70 @@
+/* Container for the page */
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* The Grid System - Forces 3 items per row on large screens */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* Ensure the card item handles the image correctly */
+.movie-card-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;      /* Clips the image to the card's border radius */
+  height: 100%;
+}
+
+.movie-card-item:hover {
+  transform: translateY(-10px);
+}
+
+/* Update the poster class in Home.css */
+.movie-poster {
+  width: 100%;
+  height: 400px;        /* Set a fixed height that looks good for movie posters */
+  object-fit: cover;    /* This is the magic line that makes photos fit perfectly */
+  object-position: top; /* Ensures faces aren't cut off if the image is too tall */
+  display: block;
+}
+
+
+.movie-details {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.movie-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 100px 0;
+  color: #fff;
+}
+
+/* Responsive adjustment */
+@media (max-width: 992px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+}

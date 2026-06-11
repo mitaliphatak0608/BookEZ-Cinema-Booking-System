@@ -1,0 +1,115 @@
+/* Ensure the root elements take up the full window */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Full screen background - Centering the card */
+.auth-container {
+  min-height: 100vh;
+  width: 100vw; /* Use Viewport Width */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Deep cinema-style gradient */
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Signup/Login Card - Dark Theme version to match your app */
+.auth-box {
+  width: 450px;
+  max-width: 100%;
+  padding: 40px;
+  border-radius: 20px;
+  
+  /* Glassmorphism Effect */
+  background: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  color: white; /* Changed text to white for dark theme */
+}
+
+.auth-box:hover {
+  transform: translateY(-8px);
+  border-color: rgba(220, 53, 69, 0.5);
+}
+
+.auth-box h2 {
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Form Inputs */
+.auth-box .mb-3 label {
+  color: #bbb;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.auth-box input, .auth-box select {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #444;
+  color: white;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+/* Change input placeholder color */
+.auth-box input::placeholder {
+  color: #666;
+}
+
+.auth-box input:focus, .auth-box select:focus {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: #dc3545;
+  color: white;
+  box-shadow: 0 0 15px rgba(220, 53, 69, 0.3);
+  outline: none;
+}
+
+/* Button styling */
+.auth-box .btn-danger {
+  background-color: #dc3545;
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.auth-box .btn-danger:hover {
+  background-color: #ff4d4d;
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+/* Link styling */
+.auth-box p {
+  color: #888;
+}
+
+.auth-box a {
+  color: #dc3545;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.auth-box a:hover {
+  color: #ff4d4d;
+  text-shadow: 0 0 8px rgba(220, 53, 69, 0.3);
+}

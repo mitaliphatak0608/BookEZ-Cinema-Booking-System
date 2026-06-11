@@ -1,0 +1,183 @@
+/* ===== Global & Reset ===== */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  overflow-x: hidden;
+  background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+/* ===== Navbar (Glassmorphism) ===== */
+.navbar {
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 25px;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ===== Search Bar ===== */
+.search-bar {
+  width: 45%;
+}
+
+.search-bar input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  border-radius: 25px;
+  padding: 8px 20px;
+}
+
+.search-bar input::placeholder {
+  color: #888;
+}
+
+/* ===== City Selector (Button Look) ===== */
+.city-wrapper {
+  position: relative;
+  z-index: 2000;
+}
+
+/* The actual button trigger */
+.city-button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.city-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #dc3545; /* Red highlight */
+  transform: translateY(-1px);
+}
+
+.city-arrow-icon {
+  font-size: 10px;
+  color: #dc3545; /* BookEZ Red */
+}
+
+/* ===== Dropdown Menu (Dark Cinematic) ===== */
+.city-dropdown-menu {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 480px;
+  background: #1f2533; /* Deep navy/gray like BookMyShow */
+  border-radius: 12px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideIn 0.3s ease-out;
+}
+
+.dropdown-title {
+  text-align: center;
+  font-size: 13px;
+  color: #999999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.city-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.city-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-3px);
+}
+
+.city-emoji {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.city-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff; /* White text for visibility */
+  text-align: center;
+}
+
+/* Highlight active city */
+.city-item.active .city-name {
+  color: #dc3545;
+}
+
+.view-all {
+  text-align: center;
+  margin-top: 20px;
+  color: #f84464; /* BMS Pink-Red */
+  font-size: 14px;
+  font-weight: 600;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+  cursor: pointer;
+}
+
+/* ===== Movie Card & Home Title ===== */
+.now-showing-title {
+  color: white !important; /* Ensuring title is visible on dark bg */
+  text-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+}
+
+.movie-card {
+  background: #1c1c1c;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===== Animations & Misc ===== */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1500;
+  background: transparent;
+}

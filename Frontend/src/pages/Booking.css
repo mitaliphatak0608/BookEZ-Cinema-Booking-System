@@ -1,0 +1,255 @@
+/* Container - Deep Cinematic Dark */
+.booking-container {
+  background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+  color: white;
+  width: 100%; 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0 140px 0;
+  overflow-x: hidden;
+}
+
+/* The Curved Screen Effect */
+.screen-indicator {
+  width: 60%;
+  height: 12px;
+  background: #ffffff;
+  margin: 0 auto 80px;
+  border-radius: 50% 50% 0 0; /* Creates the curve */
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.4), 
+              0 20px 80px rgba(220, 53, 69, 0.2);
+  position: relative;
+  text-align: center;
+}
+
+.screen-indicator::after {
+  content: "SCREEN THIS WAY";
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #666;
+  letter-spacing: 8px;
+  width: 100%;
+}
+
+/* Layout Sections */
+.layout-section {
+  width: 100%;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.layout-section h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+/* Seat Row Styling */
+.seat-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Base Seat - Modern "Iconic" Style */
+.seat {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px 6px 2px 2px; /* Top rounded like a chair back */
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 4px solid rgba(0,0,0,0.3); /* Adds depth to the "cushion" */
+  position: relative;
+}
+
+.seat:hover:not(.occupied) {
+  transform: scale(1.15);
+  z-index: 10;
+}
+
+/* State Colors with Gradients */
+/* ... Keep your container styles ... */
+
+.seat.available { 
+  background: linear-gradient(145deg, #444, #222) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Selected seat with a red glow */
+.seat.selected { 
+  background: linear-gradient(145deg, #ff4d4d, #dc3545) !important;
+  box-shadow: 0 0 15px rgba(220, 53, 69, 0.8) !important;
+  border: none !important;
+}
+
+/* Occupied seat - Dim and locked */
+.seat.occupied { 
+  background: green !important;
+  border: 1px solid #222 !important;
+  opacity: 0.2;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+/* Footer UI */
+.booking-footer {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Specific Layout Enhancements */
+.grid-vip .seat {
+  width: 65px; 
+  background: linear-gradient(145deg, #34495e, #2c3e50) !important;
+}
+
+.grid-premium .seat {
+  width: 55px;
+  height: 32px;
+  background: linear-gradient(145deg, #d4af37, #aa8c2a) !important;
+  border-color: #f1c40f !important;
+}
+
+/* Fixed Footer - Modern Glassmorphism */
+.booking-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 15, 15, 0.9);
+  backdrop-filter: blur(15px);
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #333;
+  z-index: 1000;
+}
+
+.summary p {
+  margin: 5px 0;
+  color: #bbb;
+  font-size: 14px;
+}
+
+.summary strong {
+  color: #fff;
+  font-size: 18px;
+}
+
+.book-now-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.book-now-btn:hover:not(:disabled) {
+  background: #ff4d4d;
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.5);
+  transform: translateY(-2px);
+}
+
+.book-now-btn:disabled {
+  background: #444;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* ... rest of your existing CSS ... */
+
+.occupied { 
+  background: linear-gradient(145deg, #1b5e20, #2e7d32) !important; /* Rich Forest Green */
+  border: 1px solid #4caf50 !important;
+  cursor: not-allowed !important;
+  opacity: 0.8; /* Higher opacity so the green is visible, but still looks 'taken' */
+  pointer-events: none; /* Disables hover and click effects */
+  border-bottom: 2px solid rgba(0,0,0,0.5) !important;
+  transform: none !important; /* Prevents scaling on occupied seats */
+}
+
+/* Optional: Add a subtle glow to selected seats to differentiate from occupied */
+.selected { 
+  background: linear-gradient(145deg, #ff4d4d, #dc3545) !important;
+  border-color: #ff8080 !important;
+  box-shadow: 0 0 15px rgba(220, 53, 69, 0.8);
+}
+.total-price {
+  color: #2e7d32; /* A nice green to match the "money" vibe */
+  font-size: 1.2rem;
+  margin-left: 5px;
+  text-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.summary p {
+  margin: 2px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+/* This is the parent of your <Canvas /> */
+.canvas-wrapper {
+  width: 100%;
+  height: 500px; /* MUST be pixels, not 100% */
+  background: #000000;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+  border: 1px solid #333;
+  display: block; /* Ensure it's not hidden by a flex error */
+}
+
+/* Ensure the canvas fills the wrapper */
+.canvas-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.seat-box {
+  width: 30px;
+  height: 30px;
+  margin: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 1px solid #444;
+}
+
+.seat-box.available { background-color: #333; }
+.seat-box.available:hover { background-color: #555; transform: scale(1.1); }
+.seat-box.selected { background-color: #ff0000; box-shadow: 0 0 10px #ff0000; }
+.seat-box.booked { background-color: #1a1a1a; cursor: not-allowed; opacity: 0.3; }
+
+.screen-bar {
+  width: 70%;
+  height: 8px;
+  background: linear-gradient(to bottom, #fff, #555);
+  margin: 0 auto 50px;
+  box-shadow: 0 10px 20px rgba(255,255,255,0.2);
+  text-align: center;
+  color: #555;
+  font-size: 10px;
+}

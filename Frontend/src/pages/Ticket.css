@@ -1,0 +1,157 @@
+/* Container - Deep Cinematic Background */
+.ticket-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* The Ticket Card */
+.ticket-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff; /* Base is white for the bottom half */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Header - Booking Status */
+.ticket-header {
+  background: #dc3545;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Dark Body Section */
+.ticket-body-top {
+  background: #111;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+.movie-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0;
+  color: #dc3545;
+}
+
+.theatre-name {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  padding: 5px 0;
+  border-bottom: 1px dashed #333;
+}
+
+/* The Split Section - High Contrast White */
+.post-pay-split {
+  background: #ffffff !important;
+  color: #333 !important;
+  border-top: 2px dashed #ccc;
+  padding: 25px;
+  position: relative;
+  text-align: center;
+}
+
+/* Side Notches */
+.post-pay-split::before, .post-pay-split::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  background: #0a0a0a;
+  border-radius: 50%;
+}
+.post-pay-split::before { left: -15px; }
+.post-pay-split::after { right: -15px; }
+
+/* FIX: Visible Input for Split Number */
+.split-input-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.split-input-wrapper input {
+  width: 70px;
+  height: 45px;
+  background: #f8f9fa;
+  border: 2px solid #dc3545;
+  border-radius: 10px;
+  color: #dc3545;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.share-amount-box {
+  background: #fff5f5;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ffe3e3;
+}
+
+.share-amount-box p {
+  font-size: 1.4rem;
+  color: #28a745;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* QR Code Wrapper */
+.qr-container {
+  padding: 10px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+/* Action Buttons */
+.ticket-actions {
+  margin-top: 25px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
